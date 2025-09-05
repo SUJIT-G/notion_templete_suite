@@ -1,0 +1,531 @@
+/* Variables for easy theming */
+:root {
+    --primary-color: #6a5acd; /* Purple */
+    --secondary-color: #4a4a4a; /* Dark Grey */
+    --accent-color: #8a2be2; /* Blue Violet for highlights */
+    --text-color: #333333;
+    --light-text-color: #666666;
+    --background-light: #f9f9f9;
+    --background-white: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --font-family: 'Inter', sans-serif;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --border-radius: 8px;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--background-white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.section-padding {
+    padding: var(--spacing-lg) 0;
+}
+
+.bg-light {
+    background-color: var(--background-light);
+}
+
+.section-headline {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-large {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    color: var(--background-white);
+    padding: var(--spacing-lg) 0 0; /* Adjust bottom padding for visual below */
+    text-align: center;
+    overflow: hidden; /* To contain absolute positioned elements */
+    position: relative;
+}
+
+.hero-headline {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.1;
+}
+
+.hero-subheadline {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero-cta-buttons .btn-secondary {
+    color: var(--background-white);
+    border-color: var(--background-white);
+}
+
+.hero-cta-buttons .btn-secondary:hover {
+    background-color: var(--background-white);
+    color: var(--primary-color);
+}
+
+.hero-visual {
+    margin-top: var(--spacing-lg);
+    position: relative;
+    z-index: 1; /* Ensure mockup is above other elements if any */
+}
+
+.notion-mockup {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    transform: translateY(20px); /* Lift slightly off the bottom of hero */
+}
+
+.category-icons {
+    position: absolute;
+    bottom: -30px; /* Adjust as needed */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-md);
+    background-color: var(--background-white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 50px;
+    box-shadow: var(--shadow-light);
+    z-index: 2; /* Bring icons to front */
+}
+
+.category-icons img {
+    width: 40px;
+    height: 40px;
+}
+
+/* What's Inside Section */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    text-align: center;
+}
+
+.feature-item {
+    background-color: var(--background-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+}
+
+.feature-item img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.feature-item h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.feature-item p {
+    color: var(--light-text-color);
+}
+
+/* Templates Preview Section */
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.template-item {
+    background-color: var(--background-white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    transition: transform 0.2s ease;
+}
+
+.template-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-light);
+}
+
+.template-item .template-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.template-item p {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.template-bonus {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+}
+.template-bonus .template-icon {
+    color: var(--background-white);
+}
+
+/* Why Choose Section */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    background-color: var(--background-white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.benefit-item .benefit-icon {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--primary-color);
+}
+
+.benefit-item p {
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Testimonials Section */
+.testimonial-carousel {
+    display: flex;
+    overflow-x: auto; /* Enable horizontal scrolling */
+    scroll-snap-type: x mandatory;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-sm); /* For scrollbar */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.testimonial-item {
+    flex: 0 0 450px; /* Fixed width for items */
+    scroll-snap-align: start;
+    background-color: var(--background-white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: var(--spacing-sm);
+    border: 3px solid var(--primary-color);
+}
+
+.testimonial-item blockquote {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-color);
+}
+
+.testimonial-item cite {
+    font-weight: 600;
+    color: var(--primary-color);
+    display: block;
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-md);
+    gap: var(--spacing-sm);
+}
+
+.carousel-nav button {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-nav button:hover {
+    background-color: var(--accent-color);
+}
+
+
+/* Pricing Section */
+.pricing-features {
+    list-style: none;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.1rem;
+    color: var(--light-text-color);
+}
+
+.pricing-features li {
+    margin-bottom: 0.5rem;
+}
+
+.pricing-features li::before {
+    content: '✔️';
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+}
+
+.pricing-cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+/* FAQ Section */
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background-color: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--background-white);
+    border: none;
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover, .faq-question.active {
+    background-color: var(--background-light);
+}
+
+.faq-question::after {
+    content: '➕';
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.faq-question.active::after {
+    content: '➖';
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 var(--spacing-md);
+    color: var(--light-text-color);
+}
+
+.faq-answer.active {
+    max-height: 200px; /* Adjust based on expected content height */
+    padding-bottom: var(--spacing-md);
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--secondary-color);
+    color: var(--background-white);
+    padding: var(--spacing-md) 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--background-white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: var(--primary-color);
+}
+
+.site-footer p {
+    margin-bottom: 0.5rem;
+}
+
+.site-footer .footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 2.5rem;
+    }
+
+    .hero-subheadline {
+        font-size: 1.1rem;
+    }
+
+    .hero-cta-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .section-headline {
+        font-size: 2rem;
+    }
+
+    .feature-grid, .template-grid, .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-item {
+        flex: 0 0 90%; /* Adjust for smaller screens */
+    }
+
+    .category-icons {
+        position: static;
+        transform: none;
+        margin-top: var(--spacing-md);
+        justify-content: center;
+    }
+
+    .notion-mockup {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-headline {
+        font-size: 2rem;
+    }
+
+    .section-headline {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-large {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .pricing-cta-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .category-icons img {
+        width: 30px;
+        height: 30px;
+    }
+}
