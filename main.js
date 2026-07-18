@@ -5,10 +5,23 @@ document.addEventListener('DOMContentLoaded', () => {
     faqQuestions.forEach(question => {
         question.addEventListener('click', () => {
             const answer = question.nextElementSibling;
-            question.classList.toggle('active');
-            answer.classList.toggle('active');
+            const isOpen = question.classList.contains('active');
 
-            if (answer.classList.contains('active')) {
+            // Close all other FAQs (Optional, keeps layout clean)
+            document.querySelectorAll('.faq-question').forEach(q => {
+                if (q !== question) {
+                    q.classList.remove('active');
+                    q.nextElementSibling.style.maxHeight = '0';
+                    q.nextElementSibling.classList.remove('active');
+                }
+            });
+
+            // Toggle current
+            question.classList.toggle('active', !isOpen);
+            answer.classList.toggle('active', !isOpen);
+
+            if (!isOpen) {
+                // Use scrollHeight for accurate calculation
                 answer.style.maxHeight = answer.scrollHeight + 'px';
             } else {
                 answer.style.maxHeight = '0';
@@ -22,39 +35,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextButton = document.querySelector('.carousel-next');
 
     if (carousel && prevButton && nextButton) {
+        // Calculate scroll amount based on item width + gap
+        const getScrollAmount = () => {
+            const firstItem = carousel.querySelector('.testimonial-item');
+            if (!firstItem) return carousel.offsetWidth;
+            const style = window.getComputedStyle(carousel);
+            const gap = parseInt(style.gap) || 0;
+            return firstItem.offsetWidth + gap;
+        };
+
         prevButton.addEventListener('click', () => {
             carousel.scrollBy({
-                left: -carousel.offsetWidth, // Scroll by the width of the carousel
+                left: -getScrollAmount(),
                 behavior: 'smooth'
             });
         });
 
         nextButton.addEventListener('click', () => {
             carousel.scrollBy({
-                left: carousel.offsetWidth, // Scroll by the width of the carousel
+                left: getScrollAmount(),
                 behavior: 'smooth'
             });
         });
-
-        // Optional: Auto-scroll functionality
-        // let scrollInterval = setInterval(() => {
-        //     if (carousel.scrollLeft + carousel.offsetWidth >= carousel.scrollWidth) {
-        //         carousel.scrollLeft = 0; // Loop back to start
-        //     } else {
-        //         carousel.scrollBy({ left: carousel.offsetWidth, behavior: 'smooth' });
-        //     }
-        // }, 5000); // Change slide every 5 seconds
-
-        // // Pause auto-scroll on hover
-        // carousel.addEventListener('mouseenter', () => clearInterval(scrollInterval));
-        // carousel.addEventListener('mouseleave', () => {
-        //     scrollInterval = setInterval(() => {
-        //         if (carousel.scrollLeft + carousel.offsetWidth >= carousel.scrollWidth) {
-        //             carousel.scrollLeft = 0;
-        //         } else {
-        //             carousel.scrollBy({ left: carousel.offsetWidth, behavior: 'smooth' });
-        //         }
-        //     }, 5000);
-        // });
     }
 });
